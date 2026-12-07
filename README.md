@@ -9,6 +9,15 @@ Omni‑Mask is a dual‑tier anonymization tool:
    the [llm-router-plugins FastMasker](https://github.com/radlab-dev-group/llm-router-plugins.git) (`FastMasker`,
    `FastDeanonymizer` and 30+ rules) to detect PESEL, NIP, IBAN, emails, IPs, credit cards, VINs and more.
 
+### Hardware and system requirements
+
+See the deployment requirements for **rule-based masking without the PII model** and **masking with the local PII model**:
+
+- [English — hardware and system requirements](REQUIREMENTS.md)
+- [Polski — wymagania sprzętowe i systemowe](REQUIREMENTS-PL.md)
+
+The documents cover CPU, RAM, disk space, operating systems, dependencies and offline setup. Hardware figures are planning estimates, not benchmarks. The current PII implementation runs on CPU; for rule-only processing, uncheck all PII categories in the GUI.
+
 ### Installation
 
 ```shell script

@@ -10,6 +10,15 @@ Omni‑Mask to dwuwarstwowe narzędzie do anonimizacji:
    `FastDeanonymizer` oraz ponad 30 reguł) do wykrywania PESEL, NIP, IBAN, e‑maili, adresów IP, kart kredytowych, VIN‑ów
    i nie tylko.
 
+### Wymagania sprzętowe i systemowe
+
+Wymagania dla **maskowania regułowego bez modelu PII** oraz **maskowania z lokalnym modelem PII**:
+
+- [Polski — wymagania sprzętowe i systemowe](REQUIREMENTS-PL.md)
+- [English — hardware and system requirements](REQUIREMENTS.md)
+
+Dokumenty opisują CPU, RAM, miejsce na dysku, systemy operacyjne, zależności i pracę offline. Wartości sprzętowe to szacunki planistyczne, nie benchmarki. Obecna implementacja PII działa na CPU; aby używać wyłącznie reguł, odznacz wszystkie kategorie PII w GUI.
+
 ### Instalacja
 
 ```shell script
