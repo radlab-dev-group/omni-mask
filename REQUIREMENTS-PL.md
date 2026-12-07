@@ -7,7 +7,7 @@ Dokument opisuje dwie konfiguracje uruchomieniowe aplikacji desktopowej Omni-Mas
 - **A — bez modelu PII:** maskowanie regułowe FastMasker.
 - **B — z modelem PII:** FastMasker oraz lokalna detekcja encji przez `radlab/pii-pl-v1.0` z pakietu `radlab-pii-classification` (repozytorium `anonymizer-model`).
 
-> **Status wymagań:** sposób działania i zależności zweryfikowano w kodzie. Wartości CPU, RAM i miejsca na dysku poniżej są **zaleceniami planistycznymi, nie wynikami benchmarków ani gwarantowanym minimum producenta**. Nie wykonano instalacji testowej ani pomiarów wydajności. Zapas pamięci zależy szczególnie od długości tekstu przekazywanego do modelu i wielkości arkuszy.
+> **Status wymagań:** sposób działania i zależności zweryfikowano w kodzie. Wartości CPU, RAM i miejsca na dysku poniżej są **zaleceniami, nie wynikami benchmarków ani gwarantowanym minimum producenta**. Zapas pamięci zależy szczególnie od długości tekstu przekazywanego do modelu i wielkości arkuszy.
 
 ## 1. Szybkie porównanie
 
@@ -219,27 +219,3 @@ Na Windows odpowiednikiem jest np. `$env:HF_HUB_OFFLINE = "1"`. Samo ustawienie 
 Klucze mapowania XLSX i raporty mogą zawierać **oryginalne dane wrażliwe**. Przechowuj je oddzielnie od udostępnianych wyników, z kontrolą dostępu i zgodnie z polityką szyfrowania organizacji. Nie dodawaj ich do Git ani nie wysyłaj do usług AI.
 
 Proces z odwracalnym kluczem należy traktować jako **pseudonimizację**, a nie gwarantowaną nieodwracalną anonimizację. Wyłączenie PII ogranicza zakres wykrywania. Także model PII nie daje gwarancji wykrycia wszystkich danych. Błąd predykcji jest w kodzie przechwytywany i może pozostawić tekst bez maskowania modelowego — sam komunikat zakończenia zadania nie potwierdza kompletności ochrony.
-
-## 9. Lista kontrolna przed wdrożeniem
-
-- [ ] `python -m tkinter` otwiera okno testowe.
-- [ ] `python -m pip check` nie zgłasza konfliktów.
-- [ ] Wariant A: wszystkie pola PII są odznaczone; maskowanie działa bez pobranych wag i bez sieci.
-- [ ] Wariant B: model ładuje się z lokalnego cache, a osoby i organizacje z próbki są rozpoznawane bez sieci.
-- [ ] Sprawdzono reprezentatywne duże pliki: szczytowy RAM, czas przetwarzania, zużycie dysku i kompletność wyników.
-- [ ] Zweryfikowano dane poza limitem tokenizacji; dla długich tekstów wdrożono segmentację lub ograniczono dopuszczalne wejście.
-- [ ] Zweryfikowano logi błędów PII i przeprowadzono kontrolę wynikowych dokumentów.
-- [ ] Zapisano wersje zależności, rewizję repozytorium i rewizję modelu.
-- [ ] Klucze i raporty są chronione oraz wyłączone z kontroli wersji.
-
-## 10. Podstawa opracowania
-
-Analiza: **7 grudnia 2026 r.** Dokument opisuje wskazane rewizje, a nie dowolną przyszłą wersję pakietów z PyPI.
-
-- Omni-Mask: [`cd0d1b8805dfcc7a0c4dd22e4cc046c23398899e`](https://github.com/radlab-dev-group/omni-mask/tree/cd0d1b8805dfcc7a0c4dd22e4cc046c23398899e):
-  - [`requirements.txt`](https://github.com/radlab-dev-group/omni-mask/blob/cd0d1b8805dfcc7a0c4dd22e4cc046c23398899e/requirements.txt), [`core/logic.py`](https://github.com/radlab-dev-group/omni-mask/blob/cd0d1b8805dfcc7a0c4dd22e4cc046c23398899e/omni_mask/core/logic.py), [`gui/app.py`](https://github.com/radlab-dev-group/omni-mask/blob/cd0d1b8805dfcc7a0c4dd22e4cc046c23398899e/omni_mask/gui/app.py), katalog `loaders/`, `BUILD-PL.md`.
-- Anonymizer-model: [`e4534cdb0173dea13bd30a46205cba87dd8d4a13`](https://github.com/radlab-dev-group/anonymizer-model/tree/e4534cdb0173dea13bd30a46205cba87dd8d4a13): `pyproject.toml` i [`inference.py`](https://github.com/radlab-dev-group/anonymizer-model/blob/e4534cdb0173dea13bd30a46205cba87dd8d4a13/pii_classification/inference/inference.py).
-- LLM Router Plugins: [`e3a432ed2baaf6d582ae9a3cbb795d556d8b8b0e`](https://github.com/radlab-dev-group/llm-router-plugins/tree/e3a432ed2baaf6d582ae9a3cbb795d556d8b8b0e): `setup.py` i implementacja FastMasker.
-- Model: [`radlab/pii-pl-v1.0`, rewizja `97ba763518491bb17dc10ab1870453d3abb4ef09`](https://huggingface.co/radlab/pii-pl-v1.0/tree/97ba763518491bb17dc10ab1870453d3abb4ef09), [metadane plików i parametrów](https://huggingface.co/api/models/radlab/pii-pl-v1.0?blobs=true) oraz [konfiguracja](https://huggingface.co/radlab/pii-pl-v1.0/blob/97ba763518491bb17dc10ab1870453d3abb4ef09/config.json).
-
-> Uwaga o wersjach: analizowano kod repozytoriów zależności. Nie potwierdzono, że aktualne wydania PyPI zawierają identyczny kod. Przed wdrożeniem należy zweryfikować rzeczywiście zainstalowane wersje.

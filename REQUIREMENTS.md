@@ -7,7 +7,7 @@ This document covers two desktop deployment configurations:
 - **A — without the PII model:** FastMasker rule-based masking only.
 - **B — with the PII model:** FastMasker plus local entity detection using `radlab/pii-pl-v1.0` through `radlab-pii-classification` (the `anonymizer-model` repository).
 
-> **Requirements status:** dependencies and runtime behaviour were reviewed in source code. CPU, RAM and disk figures below are **planning estimates, not benchmark results or guaranteed vendor minimums**. No installation tests or performance measurements were performed. Memory headroom depends particularly on the text length passed to the model and spreadsheet size.
+> **Requirements status:** dependencies and runtime behaviour were reviewed in source code. CPU, RAM and disk figures below are **planning estimates, not benchmark results or guaranteed vendor minimums**. Memory headroom depends particularly on the text length passed to the model and spreadsheet size.
 
 ## 1. At a glance
 
@@ -219,27 +219,3 @@ On Windows, the equivalent is, for example, `$env:HF_HUB_OFFLINE = "1"`. Offline
 XLSX mapping keys and reports may contain **original sensitive data**. Store them separately from shared outputs, with access control and encryption according to organisational policy. Do not commit them to Git or send them to AI services.
 
 A reversible mapping-based process should be treated as **pseudonymisation**, not guaranteed irreversible anonymisation. Disabling PII reduces detection coverage. The PII model also cannot guarantee complete detection. Prediction errors are caught in the code and may leave text without model-based masking; task completion alone does not prove protection is complete.
-
-## 9. Pre-deployment checklist
-
-- [ ] `python -m tkinter` opens a test window.
-- [ ] `python -m pip check` reports no dependency conflicts.
-- [ ] Configuration A: all PII categories are unchecked; masking works without downloaded weights or network access.
-- [ ] Configuration B: the model loads from the local cache and detects people and organisations in an offline test sample.
-- [ ] Representative large files have been checked for peak RAM, processing time, disk usage and output completeness.
-- [ ] Text beyond the tokenisation limit has been assessed; segmentation has been implemented or input length restricted.
-- [ ] PII error logs and output documents have been reviewed.
-- [ ] Dependency versions, repository revision and model revision have been recorded.
-- [ ] Keys and reports are protected and excluded from version control.
-
-## 10. Sources and scope
-
-Review date: **7 December 2026**. This document describes the revisions below, not arbitrary future PyPI releases.
-
-- Omni-Mask: [`cd0d1b8805dfcc7a0c4dd22e4cc046c23398899e`](https://github.com/radlab-dev-group/omni-mask/tree/cd0d1b8805dfcc7a0c4dd22e4cc046c23398899e):
-  - [`requirements.txt`](https://github.com/radlab-dev-group/omni-mask/blob/cd0d1b8805dfcc7a0c4dd22e4cc046c23398899e/requirements.txt), [`core/logic.py`](https://github.com/radlab-dev-group/omni-mask/blob/cd0d1b8805dfcc7a0c4dd22e4cc046c23398899e/omni_mask/core/logic.py), [`gui/app.py`](https://github.com/radlab-dev-group/omni-mask/blob/cd0d1b8805dfcc7a0c4dd22e4cc046c23398899e/omni_mask/gui/app.py), `loaders/` and `BUILD-PL.md`.
-- Anonymizer-model: [`e4534cdb0173dea13bd30a46205cba87dd8d4a13`](https://github.com/radlab-dev-group/anonymizer-model/tree/e4534cdb0173dea13bd30a46205cba87dd8d4a13): `pyproject.toml` and [`inference.py`](https://github.com/radlab-dev-group/anonymizer-model/blob/e4534cdb0173dea13bd30a46205cba87dd8d4a13/pii_classification/inference/inference.py).
-- LLM Router Plugins: [`e3a432ed2baaf6d582ae9a3cbb795d556d8b8b0e`](https://github.com/radlab-dev-group/llm-router-plugins/tree/e3a432ed2baaf6d582ae9a3cbb795d556d8b8b0e): `setup.py` and FastMasker implementation.
-- Model: [`radlab/pii-pl-v1.0`, revision `97ba763518491bb17dc10ab1870453d3abb4ef09`](https://huggingface.co/radlab/pii-pl-v1.0/tree/97ba763518491bb17dc10ab1870453d3abb4ef09), [file and parameter metadata](https://huggingface.co/api/models/radlab/pii-pl-v1.0?blobs=true) and [configuration](https://huggingface.co/radlab/pii-pl-v1.0/blob/97ba763518491bb17dc10ab1870453d3abb4ef09/config.json).
-
-> Version caveat: dependency repository source code was reviewed. Current PyPI releases were not confirmed to contain identical code. Verify the packages actually installed before deployment.
